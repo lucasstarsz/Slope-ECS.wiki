@@ -1,0 +1,63 @@
+# Systems
+
+You've also probably noticed that while we have entities, and they have data through components, but we haven't really _done_ anything with that yet. That's where systems come in. Systems in Slope-ECS are where and how you control the component data -- they are where you get to modify the components as you please.
+
+Working with systems isn't too difficult. As for creating a system, there is a bit of work you need to go through. All Systems in Slope must extend the `ECSSystem` class, and... that's it for its rules.
+
+```java
+public class PositionSystem extends ECSSystem {
+}
+```
+
+In order to use the system, it must first be registered in our `world`:
+
+```java
+PositionSystem positionSystem = new ECSSystemBuilder(world, PositionSystem.class)
+            .withComponent(Position.class)
+            .build();
+```
+
+This seems a bit complicated, but it's not too bad. The `ECSSystemBuilder` class is a helper class that simplifies the creation of systems in Slope. It hides all the extra bits of making a system behind the scenes, leaving you with a simple way of creating systems.
+
+Without it, we'd be creating systems like this:
+
+```java
+PositionSystem positionSystem = world.registerSystem(PositionSystem.class);
+
+BitSet positionSystemSignature = new Bitset();
+positionSystemSignature.set(world.getComponentType(Position.class));
+world.setSystemSignature(PositionSystem.class, positionSystemSignature);
+```
+
+If you ask me, manually setting the bit signature is a lot more error-prone than using the more intuitive system builder. Do note, however, that either way works fine -- if you want to avoid the builder, then power to you! ~~Just stay away from me and my code, thank you very much.~~
+
+Now that we have our system set up in the `World`, we can use it to iterate over all our entities. Let's add a bit of code to our `PositionSystem`:
+
+```java
+public class PositionSystem extends ECSSystem {
+    public void update() {
+        System.out.println("Entity count: " + getEntityCount());
+        for (int entity : entities) {
+            Position entityPosition = world.getComponent(entity, Position.class);
+            entityPosition.x += 3;
+            entityPosition.y -= 2;
+        }
+    }
+}
+```
+
+Just a bit more to explain! All classes that extend `ECSSystem` inherit (_eww_, not DOD) a few things:
+    - `entities` - a `Set` of entities to be iterated over.
+        - `world` - the entities specific to the `ECSSystem`.
+        - `getEntityCount()` - a method that gets the amount of entities in the system.
+        - A few things are omitted from this list, but they can be found in the [documentation][ECSSystem-Docs].
+
+And that's it! That's (nearly) all there is to using Slope-ECS.
+
+[Complete Code Example](Complete Code Example.md)
+
+
+
+
+
+[ECSSystem-Docs]: https://javadoc.io/doc/io.github.lucasstarsz.slopeecs/slope-ecs/latest/slope.ecs/io/github/lucasstarsz/slopeecs/system/ECSSystem.html "ECSSystem documentation in Slope-ECS"
