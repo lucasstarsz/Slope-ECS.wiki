@@ -1,5 +1,6 @@
+**[Slope ECS][Home-Link]**
 <details open>
-<summary><b>Slope-ECS Basics</b>
+<summary><b>Basics</b>
 </summary>
 
 - [Initializing Slope][Initializing-Slope-Link]
@@ -15,6 +16,8 @@
 - [Multiple Components][Multiple-Components-Link]
 
 </details>
+
+[Home-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Home "Slope Wiki Homepage"
 
 [Initializing-Slope-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Initializing-Slope "Initializing Slope"
 [Entities-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Entities "Entities in Slope-ECS"
