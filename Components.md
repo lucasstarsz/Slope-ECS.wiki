@@ -49,10 +49,10 @@ In short, components in Slope must follow these rules:
 
 Beyond that, you're free to do as you wish with components.
 
-[Next](Systems.md)
+[Next][Systems-Link]
 
 
 
 [IComponent-Docs]: https://javadoc.io/doc/io.github.lucasstarsz.slopeecs/slope-ecs/latest/slope.ecs/io/github/lucasstarsz/slopeecs/component/IComponent.html "IComponent documentation in Slope-ECS"
 [POD-Link]: https://en.wikipedia.org/wiki/Passive_data_structure "Plain Old Data structures on Wikipedia"
-
+[Systems-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Systems "Systems in Slope-ECS"
