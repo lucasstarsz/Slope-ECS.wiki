@@ -17,7 +17,7 @@ world.init(10); // leaving that parameter blank would set a default maximum of 1
 ```
 We can then get into what you're really here for -- entities, components, and systems.
 
-
+[Next](Entities.md)
 
 
 [Requirements]: https://github.com/lucasstarsz/Slope-ECS/blob/main/README.md#Requirements "Requirements for Slope-ECS"

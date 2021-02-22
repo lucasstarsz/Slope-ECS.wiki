@@ -57,7 +57,4 @@ And that's it! That's (nearly) all there is to using Slope-ECS.
 [Complete Code Example](Complete Code Example.md)
 
 
-
-
-
 [ECSSystem-Docs]: https://javadoc.io/doc/io.github.lucasstarsz.slopeecs/slope-ecs/latest/slope.ecs/io/github/lucasstarsz/slopeecs/system/ECSSystem.html "ECSSystem documentation in Slope-ECS"
