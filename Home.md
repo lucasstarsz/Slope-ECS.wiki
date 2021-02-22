@@ -11,7 +11,7 @@ Before continuing on, make sure you've read and satisfied Slope's [requirements 
 
 <div align="center">
 
-#### [&ensp;Initializing Slope »][Init-Link]
+#### [Initializing Slope »][Init-Link]
 </div>
 
 
