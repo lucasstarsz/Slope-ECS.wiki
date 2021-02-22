@@ -10,16 +10,19 @@ public class PositionSystem extends ECSSystem {
 ```
 
 In order to use the system, it must first be registered in our `world`:
+<a name="ECSSystemBuilder">
 
 ```java
 PositionSystem positionSystem = new ECSSystemBuilder(world, PositionSystem.class)
-            .withComponent(Position.class)
-            .build();
+        .withComponent(Position.class)
+        .build();
 ```
+</a>
 
 This seems a bit complicated, but it's not too bad. The `ECSSystemBuilder` class is a helper class that simplifies the creation of systems in Slope. It hides all the extra bits of making a system behind the scenes, leaving you with a simple way of creating systems.
 
 Without it, we'd be creating systems like this:
+<a name="Manual System Creation">
 
 ```java
 PositionSystem positionSystem = world.registerSystem(PositionSystem.class);
@@ -28,8 +31,11 @@ BitSet positionSystemSignature = new Bitset();
 positionSystemSignature.set(world.getComponentType(Position.class));
 world.setSystemSignature(PositionSystem.class, positionSystemSignature);
 ```
+</a>
 
-If you ask me, manually setting the bit signature is a lot more error-prone than using the more intuitive system builder. Do note, however, that either way works fine -- if you want to avoid the builder, then power to you! ~~Just stay away from me and my code, thank you very much.~~
+If you ask me, manually setting the bit signature is a lot more error-prone than using the more intuitive system builder. Do note, however, that either way works fine -- if you want to avoid the builder, then power to you!
+
+~~Just, stay away from me and my Java code base, thank you very much.~~
 
 Now that we have our system set up in the `World`, we can use it to iterate over all our entities. Let's add a bit of code to our `PositionSystem`:
 
@@ -45,12 +51,19 @@ public class PositionSystem extends ECSSystem {
     }
 }
 ```
+Note that we're able to call `getComponent` on all the `entities` (this is a part of `ECSSystem`, which we'll get to later) without causing an exception. This is because of the way Systems work: they will _only_ contain entities that have at least the components it has registered.
 
-Just a bit more to explain! All classes that extend `ECSSystem` inherit (_eww_, not DOD) a few things:
-    - `entities` - a `Set` of entities to be iterated over.
-        - `world` - the entities specific to the `ECSSystem`.
-        - `getEntityCount()` - a method that gets the amount of entities in the system.
-        - A few things are omitted from this list, but they can be found in the [documentation][ECSSystem-Docs].
+If we didn't register the `Position` component for the `PositionSystem` class in our code implementation, it would receive entities that don't have that component, and the code would throw an `IllegalStateException`, stating that the problematic entity does not have the component requested.
+
+## The ECSSystem class
+Just a bit more to explain! All classes that extend `ECSSystem` get to inherit (_eww_, not DOD) a few things:
+- `entities` - a `Set` of entities to be iterated over.
+<a name="Allusion-To-Multiple-Components">
+    - **IMPORTANT**: Systems only contain the entities that have all the components the system has.
+</a>
+- `world` - the entities specific to the `ECSSystem`.
+- `getEntityCount()` - a method that gets the amount of entities in the system.
+- A few things are omitted from this list, but they can be found in the [documentation][ECSSystem-Docs].
 
 And that's it! That's (nearly) all there is to using Slope-ECS.
 

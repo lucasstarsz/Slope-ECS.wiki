@@ -1,8 +1,6 @@
 # Setup & Initialization
 
-All parts of Slope's library revolve around a single `World` class -- the world in which all the
-entities, components, and systems live in. Upon creating that world, we can then initialize it with
-the maximum amount of entities that will be in the world at a given time.
+All parts of Slope's library revolve around a single `World` class -- the world in which all the entities, components, and systems live in. Upon creating that world, we can then initialize it with the maximum amount of entities that will be in the world at a given time.
 
 ```java
 World world = new World();
