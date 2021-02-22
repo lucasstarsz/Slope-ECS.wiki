@@ -5,20 +5,16 @@ This wiki is still under heavy development -- things are likely to break and cha
 ---
 
 ## Getting Started with Slope
-Before continuing on, make sure you've read and satisfied Slope's [requirements list][Requirements].
+Before continuing on, make sure you've read and satisfied Slope's [requirements list][Requirements] and you've [added Slope-ECS to your code project][Adding-Slope-ECS].
 
-## Setup & Initialization
-All parts of Slope's library revolve around a single `World` class -- the world in which all the
-entities, components, and systems live in. Upon creating that world, we can then initialize it with
-the maximum amount of entities that will be in the world at a given time.
-```java
-World world = new World();
-world.init(10); // leaving that parameter blank would set a default maximum of 1000 entities.
-```
-We can then get into what you're really here for -- entities, components, and systems.
+...
 
-[Next][Entities-Link]
+...
 
+...assuming you've now taken care of that, you're ready to move on.
 
-[Requirements]: https://github.com/lucasstarsz/Slope-ECS/blob/main/README.md#Requirements "Requirements for Slope-ECS"
-[Entities-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Entities "Entities in Slope-ECS"
+[Next][Init-Link]
+
+[Requirements]: https://github.com/lucasstarsz/Slope-ECS/tree/v0.0.9/README.md#Requirements "Requirements for Slope-ECS"
+[Adding-Slope-ECS]: https://github.com/lucasstarsz/Slope-ECS/tree/v0.0.9#adding-the-dependency "Adding the Slope-ECS Dependency"
+[Init-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Initializing-Slope "Initializing Slope"
