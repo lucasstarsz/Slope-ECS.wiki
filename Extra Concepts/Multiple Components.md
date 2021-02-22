@@ -1,8 +1,9 @@
 # Multiple Components
 _Hopefully you've at least got an understanding of Slope-ECS's [components][Components-Link] before reading this._
-<sub>I mean, seriously. It'd be kinda hard to walk without first seeing how to walk, don't you think?</sub>
 
-You may have noticed that I didn't use more than a single component class in the Components wiki. This was mostly done to simplify the process of getting into Slope.
+<sub>I mean, seriously. It'd be kinda hard to run without first learning how to walk, don't you think?</sub>
+
+You may have noticed that I didn't use more than a single component class in the [Components][Components-Link] wiki. This was mostly done to simplify the process of getting into Slope.
 
 ...Also because it's important enough to have its own wiki page.
 
@@ -55,6 +56,13 @@ world.setSystemSignature(CrazySystem.class, crazySystemSignature);
 
 But again, either way works.
 
+<div align="center">
+
+#### [« Slope-ECS Basics: Complete Code Example&ensp;][Previous-Link]
+</div>
+
+
+[Previous-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Complete-Code-Example "Slope-ECS Complete Code Example"
 
 [Components-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Components "Components in Slope-ECS"
 [Systems-Allusion-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Systems#Allusion-To-Multiple-Components "Systems in Slope-ECS"

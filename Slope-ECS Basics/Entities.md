@@ -14,7 +14,15 @@ int entity = world.createEntity();
 world.destroyEntity(entity);
 ```
 
-That's all there is to the basics of entities, but what can we do with this knowledge? [Well...][Components-Link]
+That's all there is to the basics of entities, but what can we do with this knowledge?
 
 
+<div align="center">
+
+#### [« Initializing Slope][Previous-Link][&ensp;|&ensp;][Home-Link][Components »][Components-Link]
+</div>
+
+
+[Previous-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Initializing-Slope "Initializing Slope"
+[Home-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Home "Slope Wiki Homepage"
 [Components-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Components "Components in Slope-ECS"

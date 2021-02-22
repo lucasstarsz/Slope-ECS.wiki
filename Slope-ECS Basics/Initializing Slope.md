@@ -9,6 +9,12 @@ world.init(10); // leaving that parameter blank would set a default maximum of 1
 
 We can then get into what you're really here for -- entities, components, and systems.
 
-[Next][Entities-Link]
+<div align="center">
 
+#### [« Homepage][Previous-Link][&ensp;|&ensp;][Home-Link][Entities »][Entities-Link]
+</div>
+
+
+[Previous-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Home "Slope Wiki Homepage"
+[Home-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Home "Slope Wiki Homepage"
 [Entities-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Entities "Entities in Slope-ECS"

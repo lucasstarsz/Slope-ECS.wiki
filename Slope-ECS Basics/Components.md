@@ -57,9 +57,16 @@ In short, components in Slope must follow these rules:
 
 Beyond that, you're free to do as you wish with components.
 
-[Next][Systems-Link]
+<div align="center">
+
+#### [« Entities][Entities-Link][&ensp;|&ensp;][Home-Link][Systems »][Systems-Link]
+</div>
+
+
+[Entities-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Entities "Entities in Slope-ECS"
+[Home-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Home "Slope Wiki Homepage"
+[Systems-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Systems "Systems in Slope-ECS"
 
 
 [IComponent-Docs]: https://javadoc.io/doc/io.github.lucasstarsz.slopeecs/slope-ecs/latest/slope.ecs/io/github/lucasstarsz/slopeecs/component/IComponent.html "IComponent documentation in Slope-ECS"
 [POD-Link]: https://en.wikipedia.org/wiki/Passive_data_structure "Plain Old Data structures"
-[Systems-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Systems "Systems in Slope-ECS"
