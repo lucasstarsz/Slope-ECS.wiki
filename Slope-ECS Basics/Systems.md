@@ -58,9 +58,7 @@ If we didn't register the `Position` component for the `PositionSystem` class in
 ## The ECSSystem class
 Just a bit more to explain! All classes that extend `ECSSystem` get to inherit (_eww_, not DOD) a few things:
 - `entities` - a `Set` of entities to be iterated over.
-<a name="Allusion-To-Multiple-Components">
-    - **IMPORTANT**: Systems only contain the entities that have all the components the system has.
-</a>
+    - <a name="Allusion-To-Multiple-Components">**IMPORTANT**:</a> Systems only contain the entities that have all the components the system has.
 - `world` - the entities specific to the `ECSSystem`.
 - `getEntityCount()` - a method that gets the amount of entities in the system.
 - A few things are omitted from this list, but they can be found in the [documentation][ECSSystem-Docs].
