@@ -17,5 +17,5 @@ Before continuing on, make sure you've read and satisfied Slope's [requirements 
 
 [Init-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Initializing-Slope "Initializing Slope"
 
-[Requirements]: https://github.com/lucasstarsz/Slope-ECS/tree/v0.0.9/README.md#Requirements "Requirements for Slope-ECS"
-[Adding-Slope-ECS]: https://github.com/lucasstarsz/Slope-ECS/tree/v0.0.9#adding-the-dependency "Adding the Slope-ECS Dependency"
+[Requirements]: https://github.com/lucasstarsz/Slope-ECS/blob/main/README.md#Requirements "Requirements for Slope-ECS"
+[Adding-Slope-ECS]: https://github.com/lucasstarsz/Slope-ECS/blob/main/README.md#adding-the-dependency "Adding the Slope-ECS Dependency"
