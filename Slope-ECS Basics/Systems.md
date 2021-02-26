@@ -66,14 +66,14 @@ Just a bit more to explain! All classes that extend `ECSSystem` get to inherit (
 ## For Java Module Users
 If your code uses Java 9's [modules][Modules-Link], you may have realized that you get an exception upon trying to add systems. Something along the lines of:
 ```java
-Exception in thread "main" java.lang.IllegalStateException: java.lang.IllegalAccessException: class io.github.lucasstarsz.slopeecs.system.ECSSystemManager (in module slope.ecs) cannot access class packagepath.to.systems.YourSystem (in module your.module) because module your.module does not export pacakgepath.to.systems to module slope.ecs
+Exception in thread "main" java.lang.IllegalStateException: java.lang.IllegalAccessException: class io.github.lucasstarsz.slopeecs.system.ECSSystemManager (in module slope.ecs) cannot access class packagepathto.yoursystems.YourSystem (in module your.module) because module your.module does not export packagepathto.yoursystems to module slope.ecs
 	at slope.ecs/io.github.lucasstarsz.slopeecs.system.ECSSystemManager.registerSystem(ECSSystemManager.java:81)
 	at slope.ecs/io.github.lucasstarsz.slopeecs.World.registerSystem(World.java:183)
 ```
 Well, that's because the `ECSSystemManager` instantiates systems using reflection -- there isn't a way to achieve generics in Slope without it (as far as I know, anyways). As a result, any packages that have system classes in them have to be opened to the module:
 ```java
 module your.module {
-    opens packagepath.to.systems to slope.ecs;
+    opens packagepathto.yoursystems to slope.ecs;
 }
 ```
 If you have any other questions related to this, make sure to [open an issue][Issue-Link].
