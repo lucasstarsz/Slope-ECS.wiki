@@ -2,7 +2,7 @@
 
 You've also probably noticed that while we have entities, and they have data through components, but we haven't really _done_ anything with that yet. That's where systems come in. Systems in Slope-ECS are where and how you control the component data -- they are where you get to modify the components as you please.
 
-Working with systems isn't too difficult. As for creating a system, there is a bit of work you need to go through. All Systems in Slope must extend the `ECSSystem` class, and... that's it for its rules.
+Working with systems isn't too difficult. As for creating a system, there is a bit of work you need to go through. All Systems in Slope must extend the `ECSSystem` class, and... that's it for its rules. As a result, we can make this class:
 
 ```java
 public class PositionSystem extends ECSSystem {
@@ -13,7 +13,7 @@ In order to use the system, it must first be registered in our `world`:
 <a name="ECSSystemBuilder">
 
 ```java
-PositionSystem positionSystem = new ECSSystemBuilder(world, PositionSystem.class)
+PositionSystem positionSystem = new ECSSystemBuilder<>(world, PositionSystem.class)
         .withComponent(Position.class)
         .build();
 ```
@@ -63,7 +63,22 @@ Just a bit more to explain! All classes that extend `ECSSystem` get to inherit (
 - `getEntityCount()` - a method that gets the amount of entities in the system.
 - A few things are omitted from this list, but they can be found in the [documentation][ECSSystem-Docs].
 
-And that's it! That's (nearly) all there is to using Slope-ECS.
+## For Java Module Users
+If your code uses Java 9's [modules][Modules-Link], you may have realized that you get an exception upon trying to add systems. Something along the lines of:
+```java
+Exception in thread "main" java.lang.IllegalStateException: java.lang.IllegalAccessException: class io.github.lucasstarsz.slopeecs.system.ECSSystemManager (in module slope.ecs) cannot access class packagepath.to.systems.YourSystem (in module your.module) because module your.module does not export pacakgepath.to.systems to module slope.ecs
+	at slope.ecs/io.github.lucasstarsz.slopeecs.system.ECSSystemManager.registerSystem(ECSSystemManager.java:81)
+	at slope.ecs/io.github.lucasstarsz.slopeecs.World.registerSystem(World.java:183)
+```
+Well, that's because the `ECSSystemManager` instantiates systems using reflection -- there isn't a way to achieve generics in Slope without it (as far as I know, anyways). As a result, any packages that have system classes in them have to be opened to the module:
+```java
+module your.module {
+    opens packagepath.to.systems to slope.ecs;
+}
+```
+If you have any other questions related to this, make sure to [open an issue][Issue-Link].
+
+<br/><br/>And that's it! That's (nearly) all there is to using Slope-ECS.
 
 
 <div align="center">
@@ -77,3 +92,5 @@ And that's it! That's (nearly) all there is to using Slope-ECS.
 [Complete-Code-Example-Link]: https://github.com/lucasstarsz/Slope-ECS/wiki/Complete-Code-Example "Slope-ECS Complete Code Example"
 
 [ECSSystem-Docs]: https://javadoc.io/doc/io.github.lucasstarsz.slopeecs/slope-ecs/latest/slope.ecs/io/github/lucasstarsz/slopeecs/system/ECSSystem.html "ECSSystem documentation in Slope-ECS"
+[Modules-Link]: https://www.baeldung.com/java-9-modularity "Java 9+ Modules"
+[Issue-Link]: https://github.com/lucasstarsz/Slope-ECS/issues/
